@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d12" />
+    <meta name="description" content="A high-speed, browser-based night racing experience." />
+    <title>NIGHT RUN — Street Racing</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23090d12'/%3E%3Cpath d='M8 9h24v7H16v4h13v6H16v5H8z' fill='%23c3ff40'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="game"></div>
+    <main id="interface">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Night Run home">NIGHT<span>RUN</span><i></i></a>
+        <div class="topbar-right"><span class="live-dot"></span><span>COASTLINE EXPRESS</span><span class="top-divider"></span><span id="clock">23:48</span></div>
+      </header>
+
+      <section id="menu" class="screen">
+        <div class="menu-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> AFTER DARK. ALL GAS.</div>
+          <h1>OWN THE<br /><span>NIGHT.</span></h1>
+          <p class="intro">The city sleeps. The road is yours.<br />Three laps. One shot at the crown.</p>
+          <div class="event-card">
+            <div class="event-icon">01</div>
+            <div><div class="event-title">COASTLINE SPRINT</div><div class="event-sub">HARBOR LOOP <span>·</span> 3 LAPS <span>·</span> 4 DRIVERS</div></div>
+            <div class="event-arrow">↗</div>
+          </div>
+          <button id="start-button" class="start-button"><span>START YOUR ENGINE</span><span class="button-arrow">↗</span></button>
+          <div class="menu-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> OR <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>TO DRIVE</span></div>
+        </div>
+        <div class="menu-side"><div class="side-label">VEHICLE / 01</div><div class="vehicle-name">NIGHT<br />FALL <span>GT</span></div><div class="vehicle-spec">V8 TWIN TURBO <span>·</span> AWD</div><div class="stat"><div><span>POWER</span><b>612 <small>HP</small></b></div><div class="stat-track"><i style="width:82%"></i></div></div><div class="stat"><div><span>TOP SPEED</span><b>198 <small>MPH</small></b></div><div class="stat-track"><i style="width:91%"></i></div></div><div class="stat"><div><span>HANDLING</span><b>8.4 <small>/ 10</small></b></div><div class="stat-track"><i style="width:76%"></i></div></div><div class="paint-label">FACTORY FINISH <span>●</span><span>●</span><span>●</span></div></div>
+        <div class="menu-footer"><span>BUILT FOR THE BOLD</span><span>© NIGHT RUN MOTORSPORT</span></div>
+      </section>
+
+      <section id="hud" class="hidden">
+        <div class="race-top"><div class="race-event"><span class="live-dot"></span> COASTLINE SPRINT</div><div class="position"><strong id="position">01</strong><span> / 04</span></div><div class="lap-box"><span>LAP</span><strong id="lap">01</strong><i>/ 03</i></div></div>
+        <div class="race-bottom">
+          <div class="timing"><div class="time-label">LAP TIME</div><div id="lap-time" class="time-value">00:00.000</div><div class="time-divider"></div><div class="time-label">BEST LAP</div><div id="best-time" class="best-value">--:--.---</div></div>
+          <div class="speedometer"><div class="speed-top"><span id="gear">1</span><span>GEAR</span></div><div class="speed-reading"><span id="speed">000</span><small>MPH</small></div><div class="rpm-track"><i id="rpm-bar"></i></div><div class="speed-foot"><span>0</span><span>4</span><span>8</span><span>12</span></div></div>
+          <div class="race-meta"><div class="weather"><span>◷</span> NIGHT / CLEAR</div><div class="mini-map"><canvas id="map" width="160" height="120"></canvas><span>NORTH HARBOR</span></div></div>
+        </div>
+        <div id="countdown" class="countdown"></div>
+        <div class="race-help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE <span>·</span> <kbd>SPACE</kbd> HANDBRAKE <span>·</span> <kbd>ESC</kbd> PAUSE</div>
+      </section>
+      <section id="result" class="result-screen hidden"><div class="eyebrow"><span class="eyebrow-line"></span> FINISH LINE CROSSED</div><h2 id="result-title">RACE<br /><span>OVER.</span></h2><p id="result-copy"></p><button id="restart-button" class="start-button"><span>RUN IT BACK</span><span class="button-arrow">↗</span></button></section>
+      <div id="pause" class="pause-screen hidden"><div>RACE PAUSED</div><p>PRESS <kbd>ESC</kbd> TO GET BACK OUT THERE</p></div>
+      <div id="toast" class="toast hidden">NEW PERSONAL BEST</div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
